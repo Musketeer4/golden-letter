@@ -8,7 +8,7 @@ input{background:#132e29;color:white}input::placeholder{color:#c9bfaa}button{bac
 #msg{min-height:2em;margin:0;font:14px/1.8 system-ui;color:#ffe3bf}iframe{position:fixed;inset:0;width:100%;height:100%;border:none}
 </style>
 <main><small>二〇二七 · 岁首家书</small><h1>人长久</h1><p>山河万里，尺素传情。<br>此笺唯寄至亲，敬请启封。</p>
-<form><input type="password" aria-label="启封密语" placeholder="请输入启封密语" autocomplete="off" required><button>叩启金函</button><div role="status" id="msg">密语由寄信人另行告知</div></form></main>
+<form><input type="text" lang="zh-CN" inputmode="text" spellcheck="false" autocapitalize="off" enterkeyhint="done" aria-label="启封密语" placeholder="请输入或粘贴中文密语" autocomplete="off" required><button>叩启金函</button><div role="status" id="msg">密语由寄信人另行告知</div></form></main>
 <script>
 const form=document.querySelector('form'),input=form.querySelector('input'),btn=form.querySelector('button'),msg=document.querySelector('#msg')
 form.onsubmit=async e=>{
