@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>金笺 · 试阅</title>
+<style>
+body{margin:0;min-height:100svh;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at top,#38554d,#102220);color:#efd299;font-family:system-ui,sans-serif}
+button{background:linear-gradient(125deg,#93621d,#ffe7a3,#bc8027,#ffe7a3);border:5px double #835015;padding:2em 1em;font:32px KaiTi,serif;letter-spacing:.25em;writing-mode:vertical-rl;color:#462a0e;box-shadow:0 16px 36px #0006;cursor:pointer}
+small{letter-spacing:.28em}p{max-width:19em;line-height:1.8;margin:1.8em auto}section{background:white;color:#79500d;border:5px double #bc9039;padding:2em 1em;animation:show .8s}section b{font:30px KaiTi,serif}
+@keyframes show{from{transform:translateY(40px);opacity:0}}
+</style><main><small>金笺试阅</small><p><button id="open">轻触启封</button></p><p id="status">当前预览未运行脚本，请用浏览器打开。</p><section hidden><b>愿新岁安好</b><div id="result" aria-live="polite"></div></section></main>
+<script>
+const get=s=>document.querySelector(s)
+get('#status').textContent='页面已打开，请轻触金封。'
+get('#open').onclick=async()=>{
+get('section').hidden=false
+get('#open').hidden=true
+get('#status').textContent='点击交互正常'
+try{
+const c=crypto.subtle,t=new TextEncoder(),key=await c.importKey('raw',t.encode('demo'),'PBKDF2',false,['deriveKey'])
+const k=await c.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:crypto.getRandomValues(new Uint8Array(16)),iterations:600000},key,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+const a={name:'AES-GCM',iv:crypto.getRandomValues(new Uint8Array(12))}
+const plain=await c.decrypt(a,k,await c.encrypt(a,k,t.encode('OK')))
+if(new TextDecoder().decode(plain)!=='OK')throw Error()
+get('#result').innerHTML='<p>测试通过<br>此浏览器支持本地解密。</p>'
+}catch{get('#result').innerHTML='<p>解密测试未通过，请换浏览器重试。</p>'}
+}
+</script></html>
